@@ -1,0 +1,23 @@
+{
+  "title": "Tremor-G1 — Unitree G1 motion embedding",
+  "description": "The Unitree G1-specialized motion head of Tremor. Search the humanoid's own body-worn accelerometer motion in natural language, mapped into the fusion-embedding text space for maximum in-domain accuracy on the G1.",
+  "type": "serverless",
+  "category": "embedding",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 30,
+    "gpuCount": 1,
+    "gpuIds": "ADA_24,AMPERE_24",
+    "allowedCudaVersions": ["12.8", "12.7", "12.6", "12.5", "12.4"],
+    "env": [
+      { "key": "MODEL_REPO",
+        "input": { "type": "huggingface", "name": "Tremor model repo",
+          "description": "Hugging Face repo id for the Tremor projector checkpoint (the G1 head ships in its 'g1' subfolder)",
+          "default": "EximiusLabs/fusion-embedding-2-tremor" } },
+      { "key": "MODEL_REVISION",
+        "input": { "name": "Model revision", "type": "string",
+          "description": "Hugging Face tag or commit to pin for the Tremor checkpoint",
+          "default": "", "advanced": true } }
+    ]
+  }
+}
